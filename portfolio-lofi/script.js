@@ -76,7 +76,7 @@
           left: techPill(p.tech),
           title: esc(p.name),
           text: esc(t(p.text)),
-          right: arrow,
+          right: p.url ? arrow : "",
         })
       )
       .join("");
@@ -87,6 +87,17 @@
           left: esc(t(e.date)),
           title: esc(e.role),
           text: `<em>${esc(e.company)}</em> — ${esc(t(e.text))}`,
+          right: "",
+        })
+      )
+      .join("");
+
+    $('[data-list="education"]').innerHTML = C.education
+      .map((e) =>
+        row({
+          left: esc(t(e.date)),
+          title: esc(t(e.degree)),
+          text: esc(e.school),
           right: "",
         })
       )
@@ -115,7 +126,7 @@
           left: esc(c.status === "progress" ? u.progress : [u.done, c.year].filter(Boolean).join(" · ")),
           title: esc(c.name),
           text: esc(c.issuer),
-          right: arrow,
+          right: c.url ? arrow : "",
         })
       )
       .join("");
@@ -136,6 +147,8 @@
     const words = C.skills.flatMap((g) => t(g.items));
     const half = words.map((w) => `<span>${esc(w)}</span><i>✦</i>`).join("");
     $("[data-marquee]").innerHTML = half + half;
+    // Mantem a mesma velocidade quando a lista de skills cresce.
+    $("[data-marquee]").style.animationDuration = `${words.length * 1.9}s`;
     $("[data-foot]").textContent = `© ${new Date().getFullYear()} ${C.profile.name}`;
     $("[data-theme-toggle]").setAttribute("aria-label", u.theme);
     $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
@@ -157,7 +170,7 @@
     })
   );
 
-  // Tema: auto (sistema) ate o usuario escolher.
+  // Tema: claro por padrao; escuro quando o usuario escolhe.
   $("[data-theme-toggle]").addEventListener("click", () => {
     const root = document.documentElement;
     const next = root.dataset.theme === "dark" ? "light" : "dark";

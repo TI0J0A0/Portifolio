@@ -40,7 +40,17 @@ window.CONTENT = {
     },
   },
 
+  // url: null => sem link.
   projects: [
+    {
+      name: "Cybersecurity Labs",
+      url: null,
+      tech: "TryHackMe / HTB",
+      text: {
+        en: "Network security, log interpretation, incident response and introductory reverse engineering in controlled environments.",
+        pt: "Segurança de redes, leitura de logs, resposta a incidentes e introdução à engenharia reversa em ambientes controlados.",
+      },
+    },
     {
       name: "Watchout",
       url: "https://github.com/TI0J0A0/Watchout",
@@ -87,7 +97,7 @@ window.CONTENT = {
       },
     },
     {
-      name: "Portifolio",
+      name: "Portfolio",
       url: "https://github.com/TI0J0A0/Portifolio",
       tech: "HTML / CSS / JS",
       text: {
@@ -118,19 +128,34 @@ window.CONTENT = {
     },
     {
       date: { en: "Jan 2021 – Aug 2023", pt: "Jan 2021 – Ago 2023" },
-      role: "IT Support Specialist",
-      company: "IT Support · Remote",
+      role: "IT Support",
+      company: "D’Martins Group · Kissimmee, FL",
       text: {
-        en: "End-user support for hardware, software and network issues, plus technical documentation.",
-        pt: "Suporte a usuários em hardware, software e redes, além de documentação técnica.",
+        en: "Built and deployed a local help desk web app (Python, SQLite, JavaScript) with ticket tracking, alongside hardware, software and network support.",
+        pt: "Criei e implantei um help desk web local (Python, SQLite, JavaScript) com controle de chamados, além do suporte a hardware, software e rede.",
       },
+    },
+  ],
+
+  education: [
+    {
+      date: { en: "2024 – 2028 (expected)", pt: "2024 – 2028 (previsão)" },
+      degree: { en: "Bachelor’s in Computer Engineering", pt: "Bacharelado em Engenharia da Computação" },
+      school: "IBMR",
     },
   ],
 
   // Cada grupo: chave de rotulo (ver ui.skillGroups) + itens.
   skills: [
-    { group: "dev", items: ["HTML", "CSS", "JavaScript", "Java", "Python", "REST APIs", "Git"] },
-    { group: "sec", items: ["Linux", "Networking", "Web Security", "OWASP", "Blue Team", "Logs", "Homelab"] },
+    { group: "dev", items: ["HTML", "CSS", "JavaScript", "Java", "Python", "Spring Boot", "SQLite", "REST APIs", "Git", "n8n", "Oracle Cloud"] },
+    {
+      group: "it",
+      items: {
+        en: ["Windows", "Hardware", "Troubleshooting", "Ticket management", "Backups", "Router configuration"],
+        pt: ["Windows", "Hardware", "Troubleshooting", "Gestão de chamados", "Backups", "Configuração de roteadores"],
+      },
+    },
+    { group: "sec", items: ["Linux", "Networking", "TCP/IP", "DNS", "DHCP", "IDS/IPS", "Web Security", "OWASP", "Blue Team", "Log analysis", "Incident response", "Homelab"] },
     { group: "lang", items: ["Portuguese", "English", "Spanish"] },
     {
       group: "soft",
@@ -177,6 +202,27 @@ window.CONTENT = {
       url: "https://catalog-education.oracle.com/",
     },
     {
+      name: "Foundations of Cybersecurity",
+      issuer: "Google",
+      year: "2026",
+      status: "done",
+      url: null,
+    },
+    {
+      name: "Programming Foundations with JavaScript, HTML and CSS",
+      issuer: "Duke University",
+      year: "2026",
+      status: "done",
+      url: null,
+    },
+    {
+      name: "Claude 101",
+      issuer: "Anthropic",
+      year: "2026",
+      status: "done",
+      url: null,
+    },
+    {
       name: "Cloud Computing / AWS Discovery Day",
       issuer: "Amazon Web Services",
       year: "2024",
@@ -193,6 +239,7 @@ window.CONTENT = {
       email: "Email",
       projects: "Projects",
       experience: "Experience",
+      education: "Education",
       skills: "Skills",
       notes: "Notes",
       certificates: "Certificates",
@@ -201,7 +248,7 @@ window.CONTENT = {
       soon: "Soon",
       progress: "In progress",
       done: "Completed",
-      skillGroups: { dev: "Development", sec: "Security", lang: "Languages", soft: "Soft skills" },
+      skillGroups: { dev: "Development", it: "IT Support", sec: "Security", lang: "Languages", soft: "Soft skills" },
       contactTitle: "Open to opportunities and collaborations.",
       contactText: "Development, automation, security studies and technical support.",
       name: "Name",
@@ -219,6 +266,7 @@ window.CONTENT = {
       email: "Email",
       projects: "Projetos",
       experience: "Experiência",
+      education: "Formação",
       skills: "Skills",
       notes: "Notas",
       certificates: "Certificados",
@@ -227,7 +275,7 @@ window.CONTENT = {
       soon: "Em breve",
       progress: "Em andamento",
       done: "Concluído",
-      skillGroups: { dev: "Desenvolvimento", sec: "Segurança", lang: "Idiomas", soft: "Soft skills" },
+      skillGroups: { dev: "Desenvolvimento", it: "Suporte de TI", sec: "Segurança", lang: "Idiomas", soft: "Soft skills" },
       contactTitle: "Aberto a oportunidades e colaborações.",
       contactText: "Desenvolvimento, automação, estudos de segurança e suporte técnico.",
       name: "Nome",

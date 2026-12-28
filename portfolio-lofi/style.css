@@ -11,6 +11,8 @@
   --wrap: 920px;
   --accent-soft: #ffd9c9;
   --green: #1f9d55;
+  --accent-text: #b4300e;
+  --green-text: #15703b;
   --dots: rgba(20, 20, 19, 0.07);
   color-scheme: light;
 }
@@ -24,6 +26,8 @@
   --accent: #ff6a3d;
   --accent-soft: #4a2316;
   --green: #4ade80;
+  --accent-text: #ff6a3d;
+  --green-text: #4ade80;
   --dots: rgba(236, 232, 222, 0.06);
   color-scheme: dark;
 }
@@ -200,7 +204,7 @@ main,
 }
 .now b {
   font-weight: 500;
-  color: var(--accent);
+  color: var(--accent-text);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -264,7 +268,7 @@ a:hover .arrow {
   letter-spacing: 0.08em;
 }
 .label span:first-child {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ---------- Rows ---------- */
@@ -431,8 +435,8 @@ a.row:hover .r-right {
   transition: background 0.15s, border-color 0.15s;
 }
 .btn:hover:not(:disabled) {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-text);
+  border-color: var(--accent-text);
 }
 .btn:disabled {
   opacity: 0.6;
@@ -443,10 +447,10 @@ a.row:hover .r-right {
   font-size: 0.88rem;
 }
 .status.is-ok {
-  color: #2f8f4e;
+  color: var(--green-text);
 }
 .status.is-error {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ---------- Footer ---------- */
@@ -482,7 +486,7 @@ a.row:hover .r-right {
 .note .tag {
   margin: 2.5rem 0 0.5rem;
   font: 500 0.75rem/1 var(--mono);
-  color: var(--accent);
+  color: var(--accent-text);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -545,7 +549,7 @@ a.row:hover .r-right {
   padding: 0.4rem 0.8rem 0.4rem 0.65rem;
   border: 1px solid color-mix(in srgb, var(--green) 35%, transparent);
   background: color-mix(in srgb, var(--green) 10%, transparent);
-  color: var(--green);
+  color: var(--green-text);
   border-radius: 999px;
   font: 500 0.78rem/1 var(--mono);
 }
@@ -580,11 +584,13 @@ a.row:hover .r-right {
 .marquee-track {
   display: flex;
   width: max-content;
-  gap: 1.5rem;
   padding: 0.85rem 0;
   font: 400 1.6rem/1 var(--serif);
   white-space: nowrap;
   animation: scroll 40s linear infinite;
+}
+.marquee-track > * {
+  margin-right: 1.5rem;
 }
 .marquee-track i {
   font-style: normal;
@@ -619,14 +625,26 @@ a.row:hover .r-right {
 }
 .contact-card .muted {
   color: #141413;
-  opacity: 0.75;
 }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 760px) {
-  .topnav,
+  html {
+    scroll-padding-top: 6.5rem;
+  }
   .clock {
     display: none;
+  }
+  .topbar {
+    flex-wrap: wrap;
+    row-gap: 0.8rem;
+  }
+  .topnav {
+    order: 1;
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+    overflow-x: auto;
   }
   .tools {
     margin-left: auto;

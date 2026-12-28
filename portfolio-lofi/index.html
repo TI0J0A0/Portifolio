@@ -17,7 +17,10 @@
       property="og:description"
       content="Developer student learning cybersecurity by building. Projects, notes and labs across Java, Python, Linux and web security."
     />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://www.aguiardev.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -83,23 +86,28 @@
         <ul class="rows" data-list="experience"></ul>
       </section>
 
+      <section class="block" id="education" aria-labelledby="h-education">
+        <h2 id="h-education" class="label"><span>03</span><span data-ui="education">Education</span></h2>
+        <ul class="rows" data-list="education"></ul>
+      </section>
+
       <section class="block" id="skills" aria-labelledby="h-skills">
-        <h2 id="h-skills" class="label"><span>03</span><span data-ui="skills">Skills</span></h2>
+        <h2 id="h-skills" class="label"><span>04</span><span data-ui="skills">Skills</span></h2>
         <dl class="skills" data-list="skills"></dl>
       </section>
 
       <section class="block" id="notes" aria-labelledby="h-notes">
-        <h2 id="h-notes" class="label"><span>04</span><span data-ui="notes">Notes</span></h2>
+        <h2 id="h-notes" class="label"><span>05</span><span data-ui="notes">Notes</span></h2>
         <ul class="rows" data-list="notes"></ul>
       </section>
 
       <section class="block" id="certificates" aria-labelledby="h-certificates">
-        <h2 id="h-certificates" class="label"><span>05</span><span data-ui="certificates">Certificates</span></h2>
+        <h2 id="h-certificates" class="label"><span>06</span><span data-ui="certificates">Certificates</span></h2>
         <ul class="rows" data-list="certificates"></ul>
       </section>
 
       <section class="block" id="contact" aria-labelledby="h-contact">
-        <h2 id="h-contact" class="label"><span>06</span><span data-ui="contact">Contact</span></h2>
+        <h2 id="h-contact" class="label"><span>07</span><span data-ui="contact">Contact</span></h2>
         <div class="contact">
           <div class="contact-card">
             <p class="big" data-ui="contactTitle"></p>
@@ -118,7 +126,7 @@
               <span data-ui="message">Message</span>
               <textarea name="message" rows="4" required></textarea>
             </label>
-            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="honeypot" />
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="honeypot" aria-hidden="true" />
             <div class="form-row">
               <button class="btn" type="submit" data-ui="send">Send message</button>
               <p class="status" role="status" aria-live="polite"></p>
