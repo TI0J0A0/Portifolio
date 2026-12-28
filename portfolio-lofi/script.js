@@ -167,6 +167,7 @@
       store.set("lang", lang);
       render();
       tick();
+      fields.filter((el) => el.getAttribute("aria-invalid") === "true").forEach(check);
     })
   );
 
@@ -194,9 +195,46 @@
     }
   }
 
+  // Aba com linha: marca no menu a secao que esta na tela.
+  const navLinks = $$(".topnav a");
+  const targets = navLinks.map((a) => $(a.getAttribute("href")));
+  function spy() {
+    const mark = window.innerHeight * 0.35;
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    let current = -1;
+    targets.forEach((section, i) => {
+      if (section.getBoundingClientRect().top <= mark) current = i;
+    });
+    if (atEnd) current = targets.length - 1;
+    navLinks.forEach((a, i) => (i === current ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  window.addEventListener("resize", spy);
+
   // Formulario
   const form = $("[data-form]");
   form.action = C.profile.formAction;
+
+  // Campo que avisa: mensagem embaixo do campo, no idioma da pagina.
+  const fields = $$("input[required], textarea[required]", form);
+  form.noValidate = true;
+  function check(el) {
+    const problem = !el.value.trim() ? "required" : !el.checkValidity() ? "badEmail" : "";
+    el.setAttribute("aria-invalid", String(Boolean(problem)));
+    $(`#err-${el.name}`).textContent = problem ? ui()[problem] : "";
+    return !problem;
+  }
+  function clearChecks() {
+    fields.forEach((el) => {
+      el.removeAttribute("aria-invalid");
+      $(`#err-${el.name}`).textContent = "";
+    });
+  }
+  fields.forEach((el) => {
+    // So reclama depois que a pessoa escreveu algo; corrigiu, o aviso some.
+    el.addEventListener("blur", () => el.value && check(el));
+    el.addEventListener("input", () => el.getAttribute("aria-invalid") === "true" && check(el));
+  });
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const u = ui();
@@ -204,6 +242,12 @@
     const btn = $('button[type="submit"]', form);
     status.textContent = "";
     status.className = "status";
+    const invalid = fields.filter((el) => !check(el));
+    if (invalid.length) {
+      invalid[0].focus();
+      return;
+    }
+    btn.classList.add("is-loading");
     btn.disabled = true;
     btn.textContent = u.sending;
     try {
@@ -216,10 +260,12 @@
       status.textContent = u.ok;
       status.classList.add("is-ok");
       form.reset();
+      clearChecks();
     } catch (e) {
       status.textContent = u.error;
       status.classList.add("is-error");
     } finally {
+      btn.classList.remove("is-loading");
       btn.disabled = false;
       btn.textContent = ui().send;
     }
@@ -227,5 +273,6 @@
 
   render();
   tick();
+  spy();
   setInterval(tick, 30000);
 })();

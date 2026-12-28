@@ -114,18 +114,27 @@
             <p class="muted" data-ui="contactText"></p>
           </div>
           <form class="form" data-form method="POST" aria-label="Contact form">
-            <label>
-              <span data-ui="name">Name</span>
-              <input name="name" type="text" autocomplete="name" required />
-            </label>
-            <label>
-              <span>Email</span>
-              <input name="email" type="email" autocomplete="email" required />
-            </label>
-            <label>
-              <span data-ui="message">Message</span>
-              <textarea name="message" rows="4" required></textarea>
-            </label>
+            <div class="field">
+              <label>
+                <span data-ui="name">Name</span>
+                <input name="name" type="text" autocomplete="name" required aria-describedby="err-name" />
+              </label>
+              <p class="field-error" id="err-name"></p>
+            </div>
+            <div class="field">
+              <label>
+                <span>Email</span>
+                <input name="email" type="email" autocomplete="email" required aria-describedby="err-email" />
+              </label>
+              <p class="field-error" id="err-email"></p>
+            </div>
+            <div class="field">
+              <label>
+                <span data-ui="message">Message</span>
+                <textarea name="message" rows="4" required aria-describedby="err-message"></textarea>
+              </label>
+              <p class="field-error" id="err-message"></p>
+            </div>
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="honeypot" aria-hidden="true" />
             <div class="form-row">
               <button class="btn" type="submit" data-ui="send">Send message</button>
