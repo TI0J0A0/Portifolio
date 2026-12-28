@@ -120,7 +120,7 @@ window.CONTENT = {
     {
       date: { en: "Jun 2025 – Mar 2026", pt: "Jun 2025 – Mar 2026" },
       role: "Computing Sales Advisor",
-      company: "Best Buy · Hunters Creek, FL",
+      company: "Best Buy · Kissimmee, FL",
       text: {
         en: "Computers, software, setup and troubleshooting, explained for non-technical users.",
         pt: "Computadores, software, configuração e troubleshooting, explicados para quem não é técnico.",
