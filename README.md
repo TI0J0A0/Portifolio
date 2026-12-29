@@ -11,19 +11,43 @@ Minimal editorial layout: one column, large serif headlines, mono labels, a sing
 ## Updating content
 
 All content lives in one file: `portfolio-lofi/content.js`.
-Add a project, job, degree, certificate or note by copying an existing line and editing it. Texts use `{ en: "...", pt: "..." }`. No other file needs to change.
+Add a project, job, degree, certificate or note by copying an existing line and editing it. Texts use `{ en: "...", pt: "..." }`. No other file needs to change: the build turns it into HTML on every deploy.
 
 ## Built with
 
-Plain HTML, CSS and vanilla JavaScript. No framework, no build step. Fonts: Instrument Serif, Inter, JetBrains Mono.
+Plain HTML, CSS and vanilla JavaScript. No framework, no dependencies. Fonts: Instrument Serif, Inter, JetBrains Mono.
+
+## Build
+
+```sh
+node build.mjs
+```
+
+The script uses only Node.js built-in modules, so there is nothing to install. It recreates `dist/` with a copy of `portfolio-lofi/` and writes the English content into `dist/index.html`, so the page is readable without JavaScript. Visitors who use Portuguese get the text swapped in the browser. The build stops with an error if `content.js` is invalid or if `index.html` loses one of its `data-*` markers.
+
+Vercel runs this command and publishes `dist/` (see `vercel.json`). `dist/` is generated: do not edit or commit it.
+
+## Run locally
+
+To see the site as published, build it and serve `dist/` with any static server:
+
+```sh
+node build.mjs
+npx serve dist
+```
+
+For quick edits you can also serve `portfolio-lofi/` directly, with no build. The browser then renders everything from `content.js`.
 
 ## Project structure
 
 ```txt
+build.mjs           generates dist/ with the content in the HTML
+vercel.json         deploy settings
 portfolio-lofi/
-|-- index.html      page shell
+|-- index.html      page shell with data-* markers
 |-- content.js      all editable content (edit this)
-|-- script.js       renders content, language, theme, form
+|-- render.js       turns content into HTML (used by browser and build)
+|-- script.js       applies content, language, theme, form
 |-- style.css       design
 |-- Resume.pdf    public copy, without phone or email
 |-- og.png        link preview image
