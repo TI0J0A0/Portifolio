@@ -1,11 +1,8 @@
-// Renderiza a pagina a partir de content.js. Nao precisa editar este arquivo para atualizar conteudo.
+// Aplica na pagina o que render.js gera a partir de content.js. Nao precisa editar este arquivo para atualizar conteudo.
 (function () {
   const C = window.CONTENT;
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-
-  const esc = (s) =>
-    String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
   const store = {
     get(k) {
@@ -24,141 +21,25 @@
         ? "pt"
         : "en";
 
-  // Texto { en, pt } ou string simples.
-  const t = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v[lang] ?? v.en : v);
   const ui = () => C.ui[lang];
-  const arrow = '<span class="arrow" aria-hidden="true">↗</span>';
-
-  // Cor da tag pela primeira tecnologia listada.
-  const techColors = {
-    java: "#e76f00",
-    javascript: "#d4a514",
-    typescript: "#3178c6",
-    python: "#3776ab",
-    html: "#e34c26",
-  };
-  const techPill = (tech) => {
-    const key = String(tech).split("/")[0].trim().toLowerCase();
-    const color = techColors[key] || "var(--accent)";
-    return `<span class="pill" style="--c:${color}">${esc(tech)}</span>`;
-  };
-
-  function renderLinks() {
-    const p = C.profile;
-    const items = [
-      [p.resume, ui().resume, true],
-      [p.github, "GitHub", true],
-      [p.linkedin, "LinkedIn", true],
-      p.email ? ["mailto:" + p.email, ui().email, false] : null,
-    ].filter(Boolean);
-    $("[data-links]").innerHTML = items
-      .map(([href, label, ext]) => `<a href="${esc(href)}"${ext ? ' target="_blank" rel="noreferrer"' : ""}>${esc(label)} ${arrow}</a>`)
-      .join("");
-  }
-
-  const row = ({ href, left, title, text, right }) => {
-    const inner = `
-      <span class="r-left">${left}</span>
-      <span class="r-main"><strong>${title}</strong>${text ? `<span class="r-text">${text}</span>` : ""}</span>
-      <span class="r-right">${right}</span>`;
-    return href
-      ? `<li><a class="row" href="${esc(href)}"${/^https?:/.test(href) ? ' target="_blank" rel="noreferrer"' : ""}>${inner}</a></li>`
-      : `<li><div class="row is-static">${inner}</div></li>`;
-  };
-
-  function renderLists() {
-    const u = ui();
-
-    $('[data-list="projects"]').innerHTML = C.projects
-      .map((p) =>
-        row({
-          href: p.url,
-          left: techPill(p.tech),
-          title: esc(p.name),
-          text: esc(t(p.text)),
-          right: p.url ? arrow : "",
-        })
-      )
-      .join("");
-
-    $('[data-list="experience"]').innerHTML = C.experience
-      .map((e) =>
-        row({
-          left: esc(t(e.date)),
-          title: esc(e.role),
-          text: `<em>${esc(e.company)}</em> — ${esc(t(e.text))}`,
-          right: "",
-        })
-      )
-      .join("");
-
-    $('[data-list="education"]').innerHTML = C.education
-      .map((e) =>
-        row({
-          left: esc(t(e.date)),
-          title: esc(t(e.degree)),
-          text: esc(e.school),
-          right: "",
-        })
-      )
-      .join("");
-
-    $('[data-list="skills"]').innerHTML = C.skills
-      .map((g) => `<div><dt>${esc(u.skillGroups[g.group] || g.group)}</dt><dd>${esc(t(g.items).join(", "))}</dd></div>`)
-      .join("");
-
-    $('[data-list="notes"]').innerHTML = C.notes
-      .map((n) =>
-        row({
-          href: n.url,
-          left: esc(n.tag),
-          title: esc(t(n.title)),
-          text: "",
-          right: n.url ? arrow : `<span class="soon">${esc(u.soon)}</span>`,
-        })
-      )
-      .join("");
-
-    $('[data-list="certificates"]').innerHTML = C.certificates
-      .map((c) =>
-        row({
-          href: c.url,
-          left: esc(c.status === "progress" ? u.progress : [u.done, c.year].filter(Boolean).join(" · ")),
-          title: esc(c.name),
-          text: esc(c.issuer),
-          right: c.url ? arrow : "",
-        })
-      )
-      .join("");
-  }
-
-  function renderStatic() {
-    const u = ui();
-    document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
-    $$("[data-ui]").forEach((el) => {
-      const v = u[el.dataset.ui];
-      if (typeof v === "string") el.textContent = v;
-    });
-    $$("[data-hero]").forEach((el) => (el.textContent = t(C.hero[el.dataset.hero]) || ""));
-    // *palavra* => destaque
-    $("[data-hero-title]").innerHTML = esc(t(C.hero.title)).replace(/\*(.+?)\*/g, "<em>$1</em>");
-    $("[data-badge]").hidden = !t(C.hero.badge);
-    // Faixa animada com as skills (duplicada para o loop continuo).
-    const words = C.skills.flatMap((g) => t(g.items));
-    const half = words.map((w) => `<span>${esc(w)}</span><i>✦</i>`).join("");
-    $("[data-marquee]").innerHTML = half + half;
-    // Mantem a mesma velocidade quando a lista de skills cresce.
-    $("[data-marquee]").style.animationDuration = `${words.length * 1.9}s`;
-    $("[data-foot]").textContent = `© ${new Date().getFullYear()} ${C.profile.name}`;
-    $("[data-theme-toggle]").setAttribute("aria-label", u.theme);
-    $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-  }
 
   function render() {
-    renderStatic();
-    renderLinks();
-    renderLists();
+    const page = window.RENDER(C, lang);
+    const each = (group, apply) =>
+      Object.entries(group).forEach(([marker, value]) => $$(`[${marker}]`).forEach((el) => apply(el, value)));
+    document.documentElement.lang = page.htmlLang;
+    each(page.text, (el, value) => (el.textContent = value));
+    each(page.html, (el, value) => (el.innerHTML = value));
+    each(page.attrs, (el, attrs) =>
+      Object.entries(attrs).forEach(([name, value]) => (value === null ? el.removeAttribute(name) : el.setAttribute(name, value)))
+    );
   }
+
+  // O build ja entrega o HTML em ingles: nesse caso so o ano precisa ser conferido.
+  const prerendered = document.documentElement.dataset.prerendered;
+  delete document.documentElement.dataset.prerendered;
+  if (prerendered === lang) $("[data-foot]").textContent = window.RENDER(C, lang).text["data-foot"];
+  else render();
 
   // Idioma
   $$("[data-lang]").forEach((b) =>
@@ -213,7 +94,6 @@
 
   // Formulario
   const form = $("[data-form]");
-  form.action = C.profile.formAction;
 
   // Campo que avisa: mensagem embaixo do campo, no idioma da pagina.
   const fields = $$("input[required], textarea[required]", form);
@@ -271,7 +151,6 @@
     }
   });
 
-  render();
   tick();
   spy();
   setInterval(tick, 30000);
