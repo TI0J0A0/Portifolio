@@ -137,16 +137,20 @@ a {
   border-radius: 999px;
   padding: 2px;
 }
-.seg button {
-  font: inherit;
+.seg button,
+.seg a {
   color: var(--muted);
-  background: none;
-  border: 0;
   border-radius: 999px;
   padding: 0.35rem 0.6rem;
+}
+.seg button {
+  font: inherit;
+  background: none;
+  border: 0;
   cursor: pointer;
 }
-.seg button[aria-pressed="true"] {
+.seg button[aria-pressed="true"],
+.seg a[aria-current] {
   background: var(--ink);
   color: var(--bg);
 }
@@ -476,12 +480,57 @@ a.row:hover .r-right {
   margin: 0 auto;
   padding: clamp(3rem, 8vw, 5rem) 1.25rem 4rem;
 }
+/* Altura de uma linha de texto: o seletor, mais alto, sobra por igual sem empurrar a nota. */
+.note-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 1.6rem;
+}
 .note .back {
   font: 400 0.78rem/1 var(--mono);
   color: var(--muted);
 }
 .note .back:hover {
-  color: var(--accent);
+  color: var(--accent-text);
+}
+.note .seg {
+  font: 400 0.78rem/1 var(--mono);
+}
+.seg a:not([aria-current]):hover {
+  color: var(--ink);
+}
+.note .back:hover,
+.seg a:not([aria-current]):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+/* Area de toque maior que o desenho. */
+.note-top a {
+  position: relative;
+}
+/* O contorno de foco fica por cima do idioma vizinho. */
+.note-top a:focus-visible {
+  z-index: 1;
+}
+.note-top a::after {
+  content: "";
+  position: absolute;
+  inset: -16px -6px;
+}
+.note-top .seg a::after {
+  inset: -11px 0;
+}
+.note-top .seg a:first-child::after {
+  left: -6px;
+}
+.note-top .seg a:last-child::after {
+  right: -6px;
+}
+.note article a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 .note .tag {
   margin: 2.5rem 0 0.5rem;
@@ -528,7 +577,8 @@ a.row:hover .r-right {
   font-family: var(--mono);
   font-size: 0.88em;
 }
-.note p code {
+.note p code,
+.note li code {
   background: color-mix(in srgb, var(--ink) 8%, transparent);
   padding: 0.1em 0.35em;
 }
@@ -631,11 +681,13 @@ a.row:hover .r-right {
 /* botao que afunda */
 .btn,
 .seg button,
+.seg a,
 .icon-btn {
   transition: transform 0.08s, background 0.15s, border-color 0.15s, color 0.15s;
 }
 .btn:active:not(:disabled),
 .seg button:active,
+.seg a:active,
 .icon-btn:active {
   transform: translateY(2px) scale(0.96);
 }

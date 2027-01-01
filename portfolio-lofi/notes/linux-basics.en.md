@@ -1,4 +1,6 @@
-# Linux Basics
+# Linux Basics Checklist
+
+Quick reminders for navigation, files, permissions, and terminal practice.
 
 ## Navigation
 
@@ -24,4 +26,3 @@ mv old new
 chmod +x script.sh
 ls -l
 ```
-

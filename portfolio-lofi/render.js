@@ -90,11 +90,11 @@ window.RENDER = function (C, lang, year = new Date().getFullYear()) {
   const notes = C.notes
     .map((n) =>
       row({
-        href: n.url,
+        href: n.slug ? window.RENDER.notePath(n.slug, lang) : null,
         left: esc(n.tag),
         title: esc(t(n.title)),
         text: "",
-        right: n.url ? arrow : `<span class="soon">${esc(u.soon)}</span>`,
+        right: n.slug ? arrow : `<span class="soon">${esc(u.soon)}</span>`,
       })
     )
     .join("");
@@ -149,3 +149,6 @@ window.RENDER = function (C, lang, year = new Date().getFullYear()) {
     },
   };
 };
+
+// Endereco da pagina de uma nota a partir da raiz do site. O build cria os arquivos nestes caminhos.
+window.RENDER.notePath = (slug, lang) => `${lang === "en" ? "" : `${lang}/`}notes/${slug}.html`;
