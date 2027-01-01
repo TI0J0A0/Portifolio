@@ -1,7 +1,8 @@
 /*
   ============================================================
-  TODO O CONTEUDO DO SITE FICA AQUI.
+  TODO O CONTEUDO DA PAGINA INICIAL FICA AQUI.
   Para atualizar o portfolio, edite apenas este arquivo.
+  O texto das notas fica em notes/*.md (veja "notes" abaixo).
 
   - Textos em dois idiomas usam { en: "...", pt: "..." }
   - Para adicionar um item, copie uma linha e mude os valores
@@ -166,22 +167,24 @@ window.CONTENT = {
     },
   ],
 
-  // url: null => aparece como "em breve".
+  // slug: nome dos arquivos da nota, sem idioma. Ex.: "git-tips" usa
+  // notes/git-tips.en.md e notes/git-tips.pt.md (os dois sao obrigatorios).
+  // So letras minusculas, numeros e hifen. slug: null => aparece como "em breve".
   notes: [
     {
       tag: "Git",
       title: { en: "Git commands I always forget", pt: "Comandos Git que sempre esqueço" },
-      url: "notes/git-tips.html",
+      slug: "git-tips",
     },
     {
       tag: "Linux",
       title: { en: "Linux basics checklist", pt: "Checklist de Linux basics" },
-      url: "notes/linux-basics.html",
+      slug: "linux-basics",
     },
     {
       tag: "Security",
       title: { en: "Web security reminders", pt: "Lembretes de web security" },
-      url: null,
+      slug: null,
     },
   ],
 
@@ -261,6 +264,10 @@ window.CONTENT = {
       badEmail: "Enter a valid email, like name@site.com.",
       footer: "Built with HTML, CSS and JavaScript.",
       theme: "Toggle theme",
+      // Paginas das notas.
+      noteShelf: "Study Shelf",
+      noteBack: "← Aguiar.",
+      noteLang: "Language",
     },
     pt: {
       skip: "Pular para o conteúdo",
@@ -290,6 +297,9 @@ window.CONTENT = {
       badEmail: "Digite um email válido, como nome@site.com.",
       footer: "Feito com HTML, CSS e JavaScript.",
       theme: "Alternar tema",
+      noteShelf: "Estante de estudos",
+      noteBack: "← Aguiar.",
+      noteLang: "Idioma",
     },
   },
 };

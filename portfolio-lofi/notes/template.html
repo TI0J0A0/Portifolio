@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="{{htmlLang}}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="{{description}}" />
+    <title>{{title}} | Aguiar.dev</title>
+    <link rel="canonical" href="{{canonical}}" />
+    <link rel="alternate" hreflang="en" href="{{urlEn}}" />
+    <link rel="alternate" hreflang="pt" href="{{urlPt}}" />
+    <link rel="alternate" hreflang="x-default" href="{{urlEn}}" />
+    <link rel="icon" type="image/svg+xml" href="{{root}}favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{root}}style.css" />
+    <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{{skip}}</a>
+
+    <main id="main" class="note">
+      <div class="note-top">
+        <a class="back" href="{{root}}index.html#notes" data-save-lang="{{lang}}">{{back}}</a>
+        <nav class="seg" aria-label="{{langLabel}}">{{langLinks}}</nav>
+      </div>
+      <article>
+        <header>
+          <p class="tag">{{shelf}} / {{tag}}</p>
+          <h1>{{heading}}</h1>
+          <p class="intro">{{intro}}</p>
+        </header>
+
+{{sections}}
+      </article>
+    </main>
+
+    <script>
+      // Guarda o idioma escolhido para a home abrir igual. Os links funcionam sem isto.
+      document.querySelectorAll("[data-save-lang]").forEach(function (a) {
+        a.addEventListener("click", function () {
+          try { localStorage.setItem("lang", a.dataset.saveLang); } catch (e) {}
+        });
+      });
+    </script>
+  </body>
+</html>
