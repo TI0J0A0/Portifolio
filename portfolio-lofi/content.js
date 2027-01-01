@@ -63,7 +63,7 @@ window.CONTENT = {
     },
     {
       name: "Tech Journal Discord Bot",
-      url: "https://github.com/TI0J0A0/Tech-Journal-Discord-Bot",
+      url: null,
       tech: "Java",
       text: {
         en: "Organizes technical notes and study entries through Discord.",
